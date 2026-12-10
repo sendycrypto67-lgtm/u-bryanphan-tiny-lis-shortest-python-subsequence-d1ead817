@@ -1,8 +1,10 @@
 from bisect import*
-from glob import*
-f=glob('/input/*')[0]
-g=iter(open(f).read().split())
-w=open('/output/'+f[7:-2]+'out','w')
+import os
+I=os.getenv('MAKEFUN_INPUT_DIR','/input')
+O=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
+f=os.listdir(I)[0]
+g=iter(open(I+'/'+f).read().split())
+w=open(O+'/'+f[:-2]+'out','w')
 for _ in[0]*int(next(g)):
  b=[]
  for _ in[0]*int(next(g)):
